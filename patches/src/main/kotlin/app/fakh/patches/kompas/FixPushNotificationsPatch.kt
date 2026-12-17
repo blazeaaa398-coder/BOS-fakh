@@ -19,7 +19,7 @@ val fixPushNotificationsPatch = bytecodePatch(
     name = "Fix push notifications",
     description = "Makes breaking news notifications arrive in the patched app. Without microG RE, turn GmsCore " +
         "support off.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_KOMPAS)
     category("Fix")

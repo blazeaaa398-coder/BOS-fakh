@@ -19,3 +19,9 @@ Warnings:
 - Patched LinkedIn violates LinkedIn ToS; account restriction/ban is a real risk (another patch project removed LinkedIn after its test account was banned). Anonymous/Ghost increase that risk; leave them off unless wanted.
 - Whole Fakh bundle also contains patches for ~29 other apps, including premium unlocks for unrelated apps. They are merged into BOS All Patches as-is (same as hxreborn); do not select patches for apps you do not use.
 - Not device-tested by Orion. Sign in with email/password; Google sign-in needs GmsCore patch + microG RE.
+
+Privacy defaults pass (2026-12-17, v2.32.3): GmsCore support default OFF for every app
+(13 patches, incl. LinkedIn); LinkedIn Anonymous profile viewing / Ghost mode /
+Material You patch default OFF (in-app switches already OFF); Fix push notifications
+(Firebase certificate spoof, detikcom + KOMPAS.com) default OFF. Disable analytics /
+Hide ads stay default ON. patches-list.json regenerated defaults to match source.

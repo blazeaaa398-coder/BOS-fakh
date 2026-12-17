@@ -22,7 +22,7 @@ private const val DETIK_SIGNATURE = "566F3EE85249CA6FA376E30E39189D0A277BC74A"
 val fixPushNotificationsPatch = bytecodePatch(
     name = "Fix push notifications",
     description = "Makes breaking news notifications arrive in the patched app.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_DETIK)
     category("Fix")

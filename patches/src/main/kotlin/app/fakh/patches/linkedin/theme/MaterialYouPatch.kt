@@ -886,7 +886,7 @@ private val colorHooksPatch = patch {
 val materialYouPatch = patch(
     name = "Material You",
     description = "Uses your wallpaper's colors across the app (Android 12+).",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_LINKEDIN)
     category("Appearance")

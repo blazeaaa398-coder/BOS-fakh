@@ -31,7 +31,7 @@ private object ProfileEventQueueFingerprint : Fingerprint(
 val anonymousProfileViewingPatch = patch(
     name = "Anonymous profile viewing",
     description = "Lets you view profiles without showing up in \"Who viewed your profile\".",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_LINKEDIN)
     category("Chat & privacy")

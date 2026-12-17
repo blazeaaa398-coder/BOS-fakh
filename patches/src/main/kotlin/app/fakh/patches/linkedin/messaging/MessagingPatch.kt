@@ -82,7 +82,7 @@ val hideSponsoredMessagesPatch = patch(
 val ghostModePatch = patch(
     name = "Ghost mode",
     description = "Stops sending typing indicators and automatic read receipts.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_LINKEDIN)
     category("Chat & privacy")
