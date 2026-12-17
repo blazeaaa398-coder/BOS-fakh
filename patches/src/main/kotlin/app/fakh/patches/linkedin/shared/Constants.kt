@@ -132,7 +132,7 @@ object Constants {
     val MOVE_MORE_ITEMS = Feature("move_more_items", "Show More tab items in profile menu", "More tab")
     val GAMES_SHORTCUT = Feature("games_shortcut", "Puzzle games shortcut", "More tab")
     val REMOVE_GAPS_AND_DIVIDERS = Feature("remove_gaps_and_dividers", "Hide gaps and dividers", "Appearance")
-    val MATERIAL_YOU = Feature("material_you", "Material You", "Appearance")
+    val MATERIAL_YOU = Feature("material_you", "Material You", "Appearance", default = false)
     val PITCH_BLACK = Feature("pitch_black", "Pitch black", "Appearance", default = false)
     val DARK_APP_ICON = Feature("dark_app_icon", "Dark app icon", "Appearance", default = false)
     val DOWNLOAD_MEDIA = Feature("download_media", "Download media", "Downloads")
@@ -144,6 +144,6 @@ object Constants {
     val RESOLVE_SHORT_LINKS = Feature("resolve_short_links", "Expand lnkd.in links", "Privacy")
     val SANITIZE_SHARE_LINKS = Feature("sanitize_share_links", "Clean share links", "Privacy")
     val BLOCK_TRACKING = Feature("block_tracking", "Disable analytics", "Privacy")
-    val ANONYMOUS_PROFILE_VIEWING = Feature("anonymous_profile_viewing", "Anonymous profile viewing", "Privacy")
+    val ANONYMOUS_PROFILE_VIEWING = Feature("anonymous_profile_viewing", "Anonymous profile viewing", "Privacy", default = false)
     val BLOCK_FINGERPRINTING = Feature("block_fingerprinting", "Block device fingerprinting", "Privacy")
 }
