@@ -1,0 +1,21 @@
+# BOS audit: Fakh Patches / LinkedIn (2026-12-17)
+
+Upstream: amfakh/fakh-patches v2.32.2, GPL-3.0, based on heyymichii/michii-patches.
+LinkedIn: com.linkedin.android, APKM from APKMirror, supported 4.1.1264-4.1.1287, 53 patches.
+
+Checked LinkedIn extension code:
+- No tracker/analytics SDK, no advertising ID reading, no update checker in the LinkedIn extension.
+- Network only: media/document download from licdn.com and lnkd.in short-link resolving, both user-visible features.
+- Clipboard writes only on copy-text / diagnostics-report user action; share-link sanitizer rewrites copied/shared links.
+- Disable analytics + Block device fingerprinting stop LinkedIn analytics/ad ID and Microsoft Fraud Protection fingerprint.
+
+BOS changes:
+- GmsCore support patch default OFF (needs microG RE; default-on would break Google sign-in without it).
+- Anonymous profile viewing in-app switch default OFF (opt-in only).
+- Material You in-app switch default OFF (opt-in appearance change).
+- Ghost mode was already default OFF in-app.
+
+Warnings:
+- Patched LinkedIn violates LinkedIn ToS; account restriction/ban is a real risk (another patch project removed LinkedIn after its test account was banned). Anonymous/Ghost increase that risk; leave them off unless wanted.
+- Whole Fakh bundle also contains patches for ~29 other apps, including premium unlocks for unrelated apps. They are merged into BOS All Patches as-is (same as hxreborn); do not select patches for apps you do not use.
+- Not device-tested by Orion. Sign in with email/password; Google sign-in needs GmsCore patch + microG RE.
