@@ -40,7 +40,7 @@ val spoofDeviceIdPatch = patch(
     name = "Spoof device ID",
     description = "Replaces the device ID the trial is bound to with a random per-install ID and " +
         "sends a generic phone model in server requests, so a reinstall starts a fresh trial.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_DOPAMINETV)
     category("Privacy")

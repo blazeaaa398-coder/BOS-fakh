@@ -54,7 +54,7 @@ private object PainterResourceFingerprint : Fingerprint(
 val fileIconThemePatch = patch(
     name = "File icon theme",
     description = "Shows the file and folder icons of a VS Code icon theme from Open VSX in place of the app's own.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GITHUB)
     category("Files and downloads")

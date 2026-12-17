@@ -98,7 +98,7 @@ private object ColorConstructorFingerprint : Fingerprint(
 val materialYouPatch = patch(
     name = "Material You",
     description = "Uses your wallpaper's colors (Android 12+).",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_MUSLIMPRO)
     category("Theme")

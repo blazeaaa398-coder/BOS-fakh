@@ -174,7 +174,7 @@ private val materialYouResourcePatch = patch {
 val materialYouPatch = patch(
     name = "Material You",
     description = "Uses your wallpaper's colors (Android 12+) in light and dark mode.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_CONFLUENCE)
     category("Theme")

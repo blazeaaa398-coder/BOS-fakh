@@ -98,7 +98,7 @@ val disableIntegrityCheckPatch = patch(
     name = "Disable integrity check",
     description = "Skips the app's anti-tamper scan (signing certificate, Frida, debugger, proxy, " +
         "packet sniffer, VPN and emulator probes), so a patched build opens normally.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_DOPAMINETV)
     category("Privacy")

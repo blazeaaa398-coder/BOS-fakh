@@ -20,7 +20,7 @@ object Constants {
         targets = listOf(AppTarget(version = "2.78.0 Build 4", versionCode = 1292078004)),
     )
 
-    val MATERIAL_YOU = Feature("fakh_material_you", "Material You", "Appearance")
+    val MATERIAL_YOU = Feature("fakh_material_you", "Material You", "Appearance", default = false)
     val EXPRESSIVE = Feature("fakh_material_3_expressive", "Material 3 Expressive", "Appearance")
     val CUSTOM_FONT = Feature("fakh_custom_font", "Custom font", "Appearance", description = "Uses a font file you pick for the app's text.")
 }

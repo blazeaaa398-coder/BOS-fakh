@@ -24,10 +24,10 @@ object Constants {
     // except the ones the extension opens a sheet for: the navigation bar tabs, the landscape position, the Home header
     // text, the recent branches, the tab width and the download folder.
     // The theme patches share one row, which opens the Theme page.
-    val MATERIAL_YOU = Feature("fakh_material_you", "Material You", "Appearance")
+    val MATERIAL_YOU = Feature("fakh_material_you", "Material You", "Appearance", default = false)
     val PITCH_BLACK = Feature("fakh_amoled", "Pitch black", "Appearance", restart = false, default = false)
     val CODE_THEME = Feature("fakh_code_theme", "Color theme", "Appearance", restart = false)
-    val FILE_ICON_THEME = Feature("fakh_file_icon_theme", "File icon theme", "Appearance")
+    val FILE_ICON_THEME = Feature("fakh_file_icon_theme", "File icon theme", "Appearance", default = false)
     val ICON_ONLY_BUTTONS = Feature(
         "fakh_icon_only_buttons", "Icon-only floating buttons", "Appearance", restart = false,
         description = "Floating buttons such as Comment show without their text.", group = "FAB",
@@ -133,7 +133,7 @@ object Constants {
         "fakh_recent_branches", "Pin recent branches", "Repositories", restart = false, group = "Branches",
     )
     val DELETE_BRANCHES = Feature(
-        "fakh_delete_branches", "Delete branches", "Repositories", restart = false,
+        "fakh_delete_branches", "Delete branches", "Repositories", restart = false, default = false,
         description = "Edit button in the branch picker.",
         group = "Branches",
     )
@@ -158,14 +158,14 @@ object Constants {
         "fakh_linkify_location", "Linkify user location", "Profiles", restart = false, group = "Details",
     )
     val SHOW_CONTRIBUTIONS = Feature(
-        "fakh_contributions", "Show contribution graph", "Profiles", restart = false, group = "Contributions",
+        "fakh_contributions", "Show contribution graph", "Profiles", restart = false, default = false, group = "Contributions",
     )
     val ACCENT_CONTRIBUTIONS = Feature(
         "fakh_contributions_accent", "Graph accent color", "Profiles",
         dependsOn = SHOW_CONTRIBUTIONS, restart = false, default = false, group = "Contributions",
     )
     val SHOW_FORK_COUNT = Feature(
-        "fakh_fork_count", "Show fork count", "Profiles", restart = false,
+        "fakh_fork_count", "Show fork count", "Profiles", restart = false, default = false,
         group = "Pinned repositories",
     )
     val HIDE_ZERO_COUNTS = Feature(

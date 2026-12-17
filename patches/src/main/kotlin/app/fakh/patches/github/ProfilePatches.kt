@@ -966,7 +966,7 @@ val showJoinDatePatch = patch(
 val showContributionsPatch = patch(
     name = "Show contribution graph",
     description = "Shows the contribution graph of a user on the profile, as the website does.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GITHUB)
     category("Profiles")
@@ -981,7 +981,7 @@ val showContributionsPatch = patch(
 val accentContributionsPatch = patch(
     name = "Graph accent color",
     description = "Draws the contribution graph in the accent color of the app instead of green.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GITHUB)
     category("Profiles")
@@ -996,7 +996,7 @@ val accentContributionsPatch = patch(
 val showForkCountPatch = patch(
     name = "Show fork count",
     description = "Shows the number of forks next to the stars on the pinned repositories of a profile.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GITHUB)
     category("Profiles")

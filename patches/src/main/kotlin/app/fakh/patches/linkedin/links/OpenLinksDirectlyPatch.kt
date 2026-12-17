@@ -90,7 +90,7 @@ val openLinksDirectlyPatch = patch(
 val expandShortLinksPatch = patch(
     name = "Expand lnkd.in links",
     description = "Opens the real address of lnkd.in short links instead of the redirect.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_LINKEDIN)
     category("Chat & privacy")

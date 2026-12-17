@@ -445,7 +445,7 @@ private const val TRANSCRIPT_TINT = 0x40888888
 val materialYouPatch = patch(
     name = "Material You",
     description = "Uses your wallpaper's colors (Android 12+), with rounder corners and more spacing.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_RADIO_ID)
     category("Theme")

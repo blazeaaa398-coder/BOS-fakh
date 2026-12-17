@@ -25,7 +25,7 @@ private object DeviceSecurityCheckFingerprint : Fingerprint(
 val allowDeveloperOptionsPatch = patch(
     name = "Allow Developer options",
     description = "Lets short movies play while Developer options are turned on, instead of asking to turn them off.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_IDN)
     category("Feature")

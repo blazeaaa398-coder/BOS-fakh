@@ -22,7 +22,7 @@ object Constants {
 
     // The switches of the Fakh Patches page, in the order it lists them. The page shows the tabs section as one row
     // that opens a picker sheet.
-    val MATERIAL_YOU = Feature("fakh_material_you", "Material You", "Appearance")
+    val MATERIAL_YOU = Feature("fakh_material_you", "Material You", "Appearance", default = false)
     val PITCH_BLACK = Feature("fakh_pitch_black", "Pitch black", "Appearance", default = false)
     val GLASS_NAVBAR = Feature("fakh_glass_navbar", "Liquid Glass navigation bar", "Navigation bar")
     val BACKGROUND_BLUR = Feature(

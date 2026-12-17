@@ -25,3 +25,5 @@ Privacy defaults pass (2026-12-17, v2.32.3): GmsCore support default OFF for eve
 Material You patch default OFF (in-app switches already OFF); Fix push notifications
 (Firebase certificate spoof, detikcom + KOMPAS.com) default OFF. Disable analytics /
 Hide ads stay default ON. patches-list.json regenerated defaults to match source.
+
+Second privacy pass (2026-12-17, v2.32.4): LinkedIn Expand lnkd.in links patch + feature default OFF; Material You patch + in-app feature default OFF for every app (Confluence, FOMO, Genius, GitHub, Goodreads, Jira, LinkedIn, Muslim Pro, Radio Indonesia); GitHub Show contribution graph / Graph accent color / Show fork count / Delete branches / File icon theme patches + features default OFF; DopamineTV Spoof device ID + Disable integrity check default OFF; IDN Allow Developer options default OFF. All remain opt-in. patches-list.json defaults updated to match source.

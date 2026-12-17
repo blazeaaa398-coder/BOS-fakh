@@ -233,7 +233,7 @@ private val paletteFields = listOf(
 val materialYouPatch = patch(
     name = "Material You",
     description = "Uses your wallpaper's colors (Android 12+).",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GENIUS)
     category("Theme")

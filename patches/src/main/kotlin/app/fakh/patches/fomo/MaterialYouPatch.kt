@@ -85,6 +85,7 @@ internal val colorHooksPatch = bytecodePatch {
 val fomoMaterialYouPatch = bytecodePatch(
     name = "Material You",
     description = "Colors the dark theme with your wallpaper colors: tinted background, cards and borders, and the accent for links, buttons and labels.",
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_FOMO)
     category("Theme")

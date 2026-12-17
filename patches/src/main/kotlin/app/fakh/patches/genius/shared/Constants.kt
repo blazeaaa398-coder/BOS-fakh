@@ -20,5 +20,5 @@ object Constants {
         targets = listOf(AppTarget(version = "8.3.0.5506", versionCode = 80301)),
     )
 
-    val MATERIAL_YOU = Feature("fakh_material_you", "Material You", "Appearance")
+    val MATERIAL_YOU = Feature("fakh_material_you", "Material You", "Appearance", default = false)
 }
