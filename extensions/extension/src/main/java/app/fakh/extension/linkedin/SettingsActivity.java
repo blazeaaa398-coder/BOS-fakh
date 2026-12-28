@@ -51,6 +51,7 @@ import java.util.Locale;
 
 import app.fakh.extension.shared.HostedScreens;
 import app.fakh.extension.shared.Features;
+import app.fakh.extension.shared.IconDrawable;
 import app.fakh.extension.shared.RowDrag;
 import app.fakh.extension.shared.SettingsBackup;
 import app.fakh.extension.shared.TabSheet;
@@ -425,7 +426,7 @@ public final class SettingsActivity extends Activity {
                         "Don't send typing or seen status. Mark chats as read from the chat list.");
         // Acts only with ghost mode, so it is listed only with it.
         if (Features.has(Settings.GHOST_MODE)) {
-            chat.feature(Settings.MARK_READ_AFTER_REPLY, true, "Mark as read when you reply",
+            chat.feature(Settings.MARK_READ_AFTER_REPLY, false, "Mark as read when you reply",
                     "With ghost mode on, a chat you reply to is marked as read.");
         }
         chat.header("Links")
@@ -447,7 +448,7 @@ public final class SettingsActivity extends Activity {
                     "Stop the Microsoft device fingerprint. Turn off if LinkedIn keeps asking you to verify.");
         }
         if (Settings.isAnonymousProfileViewingIncluded()) {
-            chat.toggle(Settings.ANONYMOUS_PROFILE_VIEWING, true, "Anonymous profile viewing",
+            chat.toggle(Settings.ANONYMOUS_PROFILE_VIEWING, false, "Anonymous profile viewing",
                     "Visit profiles without being listed in Who viewed your profile.");
         }
         categories.add(chat);
@@ -905,6 +906,7 @@ public final class SettingsActivity extends Activity {
                 {"Show More tab items in profile menu", Features.has(Settings.MOVE_MORE_ITEMS)},
                 {"Puzzle games shortcut", Features.has(Settings.GAMES_SHORTCUT)},
                 {"GmsCore support", Settings.isGmsCoreSupportIncluded()},
+                {"Add to Google Wallet", Settings.isAddToGoogleWalletIncluded()},
         };
     }
 

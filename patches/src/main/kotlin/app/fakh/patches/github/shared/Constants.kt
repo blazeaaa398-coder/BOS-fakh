@@ -17,7 +17,7 @@ object Constants {
         signatures = setOf("df08c9f2d809189d9d506497c15745a7395a41536efb433e3aee1aedbe11b261"),
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x1B1F23,
-        targets = listOf(AppTarget(version = "1.287.0", versionCode = 958), AppTarget(version = "1.288.0", versionCode = 959)),
+        targets = listOf(AppTarget(version = "1.287.0", versionCode = 958), AppTarget(version = "1.288.0", versionCode = 959), AppTarget(version = "1.289.1", versionCode = 961)),
     )
 
     // The rows of the Fakh Patches pages, a page per section and a header per group, in this order. A row is a switch,
@@ -43,6 +43,9 @@ object Constants {
     val START_PAGE = Feature("fakh_start_page", "Start page", "Appearance", restart = false, group = "Home")
     val FONT_SIZE = Feature("fakh_font_size", "Font size", "Appearance", group = "Font")
     val FONT_STYLE = Feature("fakh_font_style", "Font style", "Appearance", group = "Font")
+    val MONOSPACE_FONT_STYLE = Feature(
+        "fakh_monospace_font_style", "Monospace font style", "Appearance", group = "Font",
+    )
 
     val NAV_TABS = Feature("fakh_nav_tabs", "Navigation bar tabs", "Navigation bar")
     val HIDE_NAV_BAR_LABELS = Feature(
@@ -219,6 +222,11 @@ object Constants {
         description = "Instead of code blocks.",
         group = "Markdown",
     )
+    val OPEN_IMAGES = Feature(
+        "fakh_open_images", "Open images full screen", "Comments and markdown", restart = false,
+        description = "Instead of the browser.",
+        group = "Markdown",
+    )
 
     val OVERRIDE_TAB_WIDTH = Feature("fakh_tab_width", "Override tab width", "Code", restart = false)
     val WHITESPACE_MARKS = Feature(
@@ -242,6 +250,15 @@ object Constants {
         "fakh_html_preview", "Add Preview menu to HTML files", "Files and downloads", restart = false,
         group = "Files",
     )
+    val SVG_IMAGES = Feature(
+        "fakh_svg_images", "Add Preview menu to SVG files", "Files and downloads", restart = false,
+        group = "Files",
+    )
+    val ZOOM_IMAGES = Feature(
+        "fakh_zoom_images", "Enable zoom on images", "Files and downloads", restart = false,
+        description = "Pinch or double tap an image file.",
+        group = "Files",
+    )
     val FILE_DOWNLOAD_MENU = Feature(
         "fakh_download_files", "Add download menu to every file", "Files and downloads", restart = false,
         group = "Downloads",
@@ -257,4 +274,6 @@ object Constants {
         "fakh_download_count", "Show download count for assets", "Files and downloads", restart = false,
         group = "Download count",
     )
+
+    val HIDE_AGE_PROMPT = Feature("fakh_hide_age_prompt", "Hide age range prompt", "Privacy")
 }

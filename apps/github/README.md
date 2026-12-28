@@ -1,6 +1,6 @@
 # GitHub
 
-Patches for the GitHub app (`com.github.android`, versions `1.287.0` and `1.288.0`, APKM from APKMirror).
+Patches for the GitHub app (`com.github.android`, versions `1.287.0`, `1.288.0` and `1.289.1`, APKM from APKMirror).
 
 ## Patches
 
@@ -8,7 +8,7 @@ Enabled by default.
 
 Settings gets a **Patches** card with a **Fakh Patches** row. It opens the patches in groups
 (Appearance, Navigation bar, Issues, pull requests and commits, Links and notifications, Repositories, Profiles, Comments and markdown, Code, Files
-and downloads), with a switch or a setting for each patch in the bundle. Issues, pull requests and commits, Repositories,
+and downloads, Privacy), with a switch or a setting for each patch in the bundle. Issues, pull requests and commits, Repositories,
 Comments and markdown and Files and downloads have headers within. **Disable analytics** has no switch,
 because it changes the app's manifest. Every switch starts on, except **Pitch black**,
 **Hide navigation bar labels**, **Background blur** and
@@ -29,15 +29,18 @@ at the bottom of the screen and shows code as the switches set it.
 | Feature | Hide navigation bar labels | Removes the text under the icons of the navigation bar. |
 | Theme | Liquid Glass navigation bar | Draws the navigation bar (the side bar in landscape) as a floating, translucent capsule with a sliding selection pill. Slide a finger along the bar to switch tabs, with a haptic tick for each tab. **Background blur** blurs what's behind the bar and bends it at the edges on Android 12 and newer. The pill takes the wallpaper accent with Material You and stays neutral gray without it. |
 | Privacy | Disable analytics | Turns off GitHub's own analytics, telemetry and health metrics (the **Analytics** and **Crash reporting** switches under Privacy and analytics stay off), and Firebase Analytics, Crashlytics, Performance and Sessions. Push notifications keep working. |
+| Privacy | Hide age range prompt | Stops the **GitHub is requesting your age range** sheet, which Google Play shows when the app opens and which comes back after **Not now**. The app goes on as on a phone without the Play Store, and no age range is read or sent. |
 | Feature | Landscape navigation bar position | Moves the landscape navigation bar to the left or right edge. |
 | Feature | Start page | Opens the app on **Issues** or **Pull requests** instead of Home when you start it from the launcher. Home is the default. Links and notifications still open where they point. |
 | Feature | Font size | Makes the text of the app smaller or larger than your system font size, from 80% to 120%. Icons and spacing keep their size. Pick it under **Appearance**. |
 | Feature | Font style | Uses your system font or a font file you pick instead of the font the app comes with, in the app and in the conventional commit pills. Code keeps its monospace font. Pick it under **Appearance**. |
+| Feature | Monospace font style | Uses your system monospace font or a font file you pick for code. Pick it under **Appearance**. |
 | Feature | Smaller navigation bar | Shrinks the navigation bar height, the space between icon and label, and the label text size. |
 | Feature | Download assets natively | Downloads a release asset straight with Android's download manager when you tap **Download** in its menu, instead of opening the browser. Files go to the **Download location** folder (default `GitHub` in Downloads). If the download cannot start, it falls back to the browser. |
 | Feature | File icon theme | Shows the file and folder icons of a VS Code icon theme from Open VSX in place of the app's own, in the file list of a repository. Its grid sits on the **Theme** page, under **File icons**: a link like `https://open-vsx.org/extension/PKief/material-icon-theme` is downloaded once, and an extension that brings both color and icon themes saves both. A card says how many of its icons the names of files and folders can pick. Themes whose icons are font glyphs have no files to draw and fall back to the app's icons, and so do names a theme has no icon for. |
 | Feature | Add download menu to every file | Adds **Download** to the **⋮** menu of an open file, which saves it with Android's download manager in the **Download location** folder. Files up to 100 MB. |
 | Feature | Add Preview menu to HTML files | Adds **Preview** to the **⋮** menu of an `.html` file, which shows the page with the repository's styles and images, private repositories included. Scripts stay off until you tap **Run scripts** and confirm, because they could read other files of the repository and send them elsewhere. With scripts on, what a page saves in the browser's storage is kept, apart for each repository. |
+| Feature | Enable zoom on images | An image file of a repository can be pinched, dragged and double tapped to zoom. It is loaded with up to 4096 pixels per side instead of the size of the screen, so details stay sharp. |
 | Feature | Linkify code | Addresses and `owner/repo#123` in files, diffs and code blocks are underlined and open when tapped, GitHub's own in the app. A bare `#123` stays text. |
 | Feature | Sort by Recently updated first | Issue and pull request lists open sorted by **Recently updated** instead of **Newest**, lists you opened before the patch included. Another sort you pick lasts until you leave the list. |
 | Feature | Override tab width | Tabs in files, diffs and the code blocks of READMEs, issues, pull requests and comments are 2, 4 (default) or 8 spaces wide. The patch option sets the default width, and the **Override tab width** switch or **Code options** changes it without a restart, in what you open afterwards. The app uses 8. |
@@ -80,6 +83,7 @@ at the bottom of the screen and shows code as the switches set it.
 | Links and notifications | Dim read notifications | Fades the text of the notifications you have already read in the Inbox, as the website does. The icon and the time fade with it, and unread ones keep their dot. |
 | Feature | Conventional commits | In commit lists, the inbox, the activity list on Home, and the lists and pages of issues and pull requests, a title such as `feat(auth): add login` shows a **Feature** label, a gray `auth:` and the rest of the title. Ticket keys such as `[ABC-12]` or `abc-12:` may come first and stay in front of the label. |
 | Feature | Draw Mermaid diagrams | Mermaid code blocks in READMEs, issues, pull requests and comments show as diagrams, drawn by a copy of Mermaid inside the app. Tap one to open it full screen, where you can zoom and drag it. |
+| Feature | Open images full screen | A screenshot or other image in an issue, pull request, comment or README opens full screen in the app instead of the browser, where you can zoom and drag it. If the image cannot be loaded there, its link opens as before. An image linked to another page still opens that page. |
 | Feature | Icon-only floating buttons | The floating **Comment**, **New session**, **Finish your review**, **Re-run**, **Cancel workflow**, **Fix with Copilot** and **Commit changes** buttons show without their text, so they cover less of the screen. Screen readers still read the label. |
 | Feature | Icon-only repository buttons | The **Star** and **Add to list** buttons of a repository show only their icon, as small as the buttons beside them. **Add to list** also does when it would name the lists the repository is in. Screen readers still read the labels. |
 
@@ -108,5 +112,5 @@ java -jar morphe-desktop-1.19.1-all.jar patch -p patches/build/libs/patches-<ver
 
 ## Getting the APK
 
-Download the `1.288.0` APKM from APKMirror. Morphe Manager looks the app up on APKMirror itself,
+Download the `1.289.1` APKM from APKMirror. Morphe Manager looks the app up on APKMirror itself,
 so it can take you to that page.

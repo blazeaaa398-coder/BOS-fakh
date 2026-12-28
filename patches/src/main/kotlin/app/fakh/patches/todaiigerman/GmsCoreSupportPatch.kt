@@ -5,9 +5,11 @@
 
 package app.fakh.patches.todaiigerman
 
+import app.fakh.patches.shared.gms.gmsCoreProviderOption
 import app.fakh.patches.shared.gms.gmsCoreSupportResourcePatch
 import app.fakh.patches.shared.gms.redirectToGmsCore
 import app.fakh.patches.shared.gms.warnWithoutGmsCore
+import app.fakh.patches.shared.offOnMount
 import app.fakh.patches.todaiigerman.shared.Constants.COMPATIBILITY_TODAII_GERMAN
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -36,17 +38,19 @@ private object FrameworkCredentialProviderFingerprint : Fingerprint(
 @Suppress("unused")
 val gmsCoreSupportPatch = patch(
     name = "GmsCore support",
-    description = "Makes Google sign-in work by signing in through microG RE (GmsCore) instead of Google Play " +
-        "services. Needs microG RE installed and signed in to a Google account.",
+    description = "Makes Google sign-in work by signing in through Morphe MicroG (or legacy ReVanced MicroG) (GmsCore) instead of Google Play " +
+        "services. Needs Morphe MicroG (or legacy ReVanced MicroG) installed and signed in to a Google account.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_TODAII_GERMAN)
     category("Feature")
+    availability(offOnMount)
     extendWith("extensions/extension.mpe")
-    dependsOn(gmsCoreSupportResourcePatch(TODAII_GERMAN_PACKAGE, TODAII_GERMAN_SIGNATURE))
+    val provider = gmsCoreProviderOption()
+    dependsOn(gmsCoreSupportResourcePatch(TODAII_GERMAN_PACKAGE, TODAII_GERMAN_SIGNATURE, provider))
 
     execute {
-        redirectToGmsCore(TODAII_GERMAN_SIGNATURE)
+        redirectToGmsCore(TODAII_GERMAN_SIGNATURE, provider)
 
         // Disabling the Android 14+ framework provider makes the app fall back to Play services / GmsCore.
         FrameworkCredentialProviderFingerprint.method.addInstructions(

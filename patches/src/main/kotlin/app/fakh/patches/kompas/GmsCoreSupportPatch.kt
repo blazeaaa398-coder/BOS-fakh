@@ -6,9 +6,11 @@
 package app.fakh.patches.kompas
 
 import app.fakh.patches.kompas.shared.Constants.COMPATIBILITY_KOMPAS
+import app.fakh.patches.shared.gms.gmsCoreProviderOption
 import app.fakh.patches.shared.gms.gmsCoreSupportResourcePatch
 import app.fakh.patches.shared.gms.redirectToGmsCore
 import app.fakh.patches.shared.gms.warnWithoutGmsCore
+import app.fakh.patches.shared.offOnMount
 import app.morphe.patcher.patch.patch
 
 private const val KOMPAS_PACKAGE = "com.ertanto.kompas.official"
@@ -24,17 +26,19 @@ internal const val KOMPAS_SIGNATURE = "1f88d9fb04dd756302cc1804f335676079f9100f"
 @Suppress("unused")
 val gmsCoreSupportPatch = patch(
     name = "GmsCore support",
-    description = "Makes \"Login dengan Google\" work by signing in through microG RE (GmsCore) instead of Google " +
-        "Play services. Needs microG RE installed and signed in to a Google account.",
+    description = "Makes \"Login dengan Google\" work by signing in through Morphe MicroG (or legacy ReVanced MicroG) (GmsCore) instead of Google " +
+        "Play services. Needs Morphe MicroG (or legacy ReVanced MicroG) installed and signed in to a Google account.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_KOMPAS)
     category("Feature")
+    availability(offOnMount)
     extendWith("extensions/extension.mpe")
-    dependsOn(gmsCoreSupportResourcePatch(KOMPAS_PACKAGE, KOMPAS_SIGNATURE))
+    val provider = gmsCoreProviderOption()
+    dependsOn(gmsCoreSupportResourcePatch(KOMPAS_PACKAGE, KOMPAS_SIGNATURE, provider))
 
     execute {
-        redirectToGmsCore(KOMPAS_SIGNATURE)
+        redirectToGmsCore(KOMPAS_SIGNATURE, provider)
         warnWithoutGmsCore(
             "Lapp/fakh/extension/kompas/GmsCore;->require()V",
             "Lcom/google/android/gms/auth/api/signin/GoogleSignIn;" to "getClient",
